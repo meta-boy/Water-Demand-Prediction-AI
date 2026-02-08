@@ -1,146 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urban Water Demand Forecasting</title>
+    <title>AquaSmart AI - Water Demand Intelligence</title>
     <!-- Google fonts -->
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,395;1,395&display=swap" rel="stylesheet">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css"> <!--Link to CSS file-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="container">
-        <h1>WATER DEMAND PREDICTION SYSTEM</h1>
-        <p style="text-align: center; color: #666; font-size: 18px;">
-            Enter the details below to predict water usage
-        </p>
-
-        <!-- How ai works section -->
-        <div class="ai-working">
-            <h3> 🤖 How Our Simple AI Works !!</h3>
-            <p>Our system is like a smart calculator! It looks at different things that affect water usage :</p>
-            <ul>
-                <li><b>More people = More water needed</b></li>
-                <li><b>Hot weather = People use more water</b></li>
-                <li><b>Rain = People use less water</b></li>
-                <li><b>Summer = More water than winter</b></li>
-                <li><b>Festivals = Extra water needed</b></li>
-            </ul>
-            <p>The AI gives each factor a "score" and adds them up to predict total water needed!</p>
-        </div>
-
-        <!-- Input Form -->
-        <div class="form-section">
-            <h2>Enter Information</h2>
-
-            <label>Date :</label>
-            <input type="date" id="dateInput" placeholder="Enter Date">
-            <br>
-
-            <label>City Population (in thousands) :</label>
-            <input type="number" id="population" value="" min="10" max="10000" placeholder="Enter Population">
-            <small style="color: #666;">Example: Enter 500 for 500,000 people</small>
-            <br>
-
-            <label>Temperature (°C) :</label>
-            <input type="number" id="temperature" value="" min="-10" max="50" placeholder="Enter Temperature">
-            <small style="color: #666;">How hot or cold is it?</small>
-            <br>
-
-            <label>Expected Rainfall (mm) :</label>
-            <input type="number" id="rainfall" value="" min="0" max="500" placeholder="Rainfall Expected">
-            <small style="color: #666;">How much rain is expected?</small>
-            <br>
-
-            <label>Season :</label>
-            <select id="season">
-                <option value="" disabled selected>Select Season</option>
-                <option value="winter">Winter (December-February)</option>
-                <option value="spring">Spring (March-May)</option>
-                <option value="summer">Summer (June-August)</option>
-                <option value="autumn">Autumn (September-November)</option>
-            </select>
-            <br>
-
-            <label>Day Type :</label>
-            <select id="dayType">
-                <option value="" disabled selected>Select Day Type</option>
-                <option value="weekday">Weekday (Monday-Friday)</option>
-                <option value="weekend">Weekend (Saturday-Sunday)</option>
-                <option value="holiday">Public Holiday</option>
-            </select>
-            <br>
-
-            <label class="checkbox-label">
-            <input type="checkbox" id="festival"> Any Festival or Special Event?</label>
-            <br>
-
-            <label>Factory/Industry Activity (%) :</label>
-            <input type="number" id="industrial" value="" min="0" max="100" placeholder="Amount of Industrial Activity">
-            <small style="color: #666;">0% = All closed, 100% = All running</small>
-            <br>
-
-            <button onclick="calculateWaterDemand()">Calculate Water Demand</button>
-        </div>
-
-        <!-- Results Section -->
-        <div class="result-box" id="resultBox">
-            <h2 style="text-align: center;">Prediction Results</h2>
-
-            <div class="big-number" id="resultNumber">0</div>
-            <p style="text-align: center; font-size: 20px; color: #666;">
-                Million Liters Per Day
-            </p>
-            <div style="margin: 20px 0;">
-
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-droplet"></i>
+                <span>AquaSmart AI</span>
             </div>
-            <h3>Breakdown of Water Usage:</h3>
-            <div class="info-box">
-                <b>People's Daily Use:</b> <span id="peopleUse">0</span> million liters
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="name">Admin User</span>
+                    <span class="role">Water Dept.</span>
+                </div>
             </div>
-            <div class="info-box">
-                <b>Industry Use:</b> <span id="industryUse">0</span> million liters
-            </div>
-            <div class="info-box">
-                <b>Weather Effect:</b> <span id="weatherEffect">Normal</span>
-            </div>
-            <div class="info-box">
-                <b>Season Effect:</b> <span id="seasonEffect">Normal</span>
-            </div>
+        </aside>
 
-            <div id="alertBox"></div>
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Demand Forecasting</h1>
+                    <p>Predict urban water usage with AI-driven analytics.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <button class="btn btn-primary" onclick="calculateWaterDemand()">
+                        <i class="fa-solid fa-calculator"></i> Run Prediction
+                    </button>
+                </div>
+            </header>
 
-            <h3>Prev Forecast:</h3>
-            <table id="forecastTable">
-                <tr>
-                    <th>Day</th>
-                    <th>Predicted Demand (Million Liters)</th>
-                </tr>
-            </table>
-        </div>
-        <!-- Previous Predictions -->
-        <div class="section" id="historySection" style="display: none;">
-            <h2>Previous Predictions</h2>
-            <table id="historyTable",>
-                <tr>
-                    <th>Date</th>
-                    <th>Demand</th>
-                    <th>Temperature</th>
-                </tr>
-            </table>
-        </div>
+            <div class="dashboard-grid">
+                <!-- Left Column: Input Panel -->
+                <section class="panel input-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-sliders"></i> Simulation Parameters</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label><i class="fa-regular fa-calendar"></i> Target Date</label>
+                            <input type="date" id="dateInput" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-users"></i> Population (Thousands)</label>
+                            <input type="number" id="population" class="form-control" placeholder="e.g. 500" min="10" max="10000">
+                            <small>Base demand: 150L/person</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-temperature-half"></i> Temp (°C)</label>
+                                <input type="number" id="temperature" class="form-control" placeholder="e.g. 25" min="-10" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-cloud-rain"></i> Rainfall (mm)</label>
+                                <input type="number" id="rainfall" class="form-control" placeholder="e.g. 10" min="0" max="500">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-sun"></i> Season</label>
+                                <select id="season" class="form-control">
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="winter">Winter</option>
+                                    <option value="spring">Spring</option>
+                                    <option value="summer">Summer</option>
+                                    <option value="autumn">Autumn</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-calendar-day"></i> Day Type</label>
+                                <select id="dayType" class="form-control">
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="weekday">Weekday</option>
+                                    <option value="weekend">Weekend</option>
+                                    <option value="holiday">Holiday</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-industry"></i> Industrial Activity (%)</label>
+                            <input type="range" id="industrial" class="range-slider" min="0" max="100" value="50" oninput="this.nextElementSibling.value = this.value">
+                            <output>50</output>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="festival">
+                            <label for="festival">
+                                <span class="check-box"></span>
+                                <span class="label-text">Festival / Major Event</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Analytics Panel -->
+                <section class="panel analytics-panel">
+                    <!-- Key Metrics -->
+                    <div class="metrics-grid" id="resultBox" style="display: none;"> <!-- Hidden initially -->
+                        <div class="metric-card primary">
+                            <div class="metric-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                            <div class="metric-info">
+                                <h3>Total Predicted Demand</h3>
+                                <div class="metric-value"><span id="resultNumber">0</span> <small>MLD</small></div>
+                                <div class="metric-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Projected</div>
+                            </div>
+                        </div>
+
+                        <!-- Breakdown Cards -->
+                         <div class="metric-card">
+                            <div class="metric-label">Residential</div>
+                            <div class="metric-val-sm"><span id="peopleUse">0</span> ML</div>
+                        </div>
+                         <div class="metric-card">
+                            <div class="metric-label">Industrial</div>
+                            <div class="metric-val-sm"><span id="industryUse">0</span> ML</div>
+                        </div>
+                         <div class="metric-card">
+                            <div class="metric-label">Weather Impact</div>
+                            <div class="metric-val-sm" id="weatherEffect">-</div>
+                        </div>
+                         <div class="metric-card">
+                            <div class="metric-label">Season Impact</div>
+                            <div class="metric-val-sm" id="seasonEffect">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder for empty state -->
+                    <div class="empty-state" id="emptyState">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <h3>Ready to Forecast</h3>
+                        <p>Adjust the parameters on the left and click "Run Prediction" to see the AI analysis.</p>
+                    </div>
+
+                    <!-- Chart Section -->
+                    <div class="chart-container" style="display: none;" id="chartSection">
+                         <h3><i class="fa-solid fa-chart-pie"></i> Demand Composition</h3>
+                        <canvas id="demandChart"></canvas>
+                    </div>
+
+                    <div id="alertBox"></div>
+                </section>
+
+                <!-- History Section (Full Width) -->
+                <section class="panel history-panel" id="historySection">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Forecasts</h2>
+                        <button class="btn btn-sm btn-outline" onclick="saveScenario()">Save Scenario</button>
+                    </div>
+                    <div class="table-responsive">
+                         <table id="forecastTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Demand (MLD)</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows added by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
     </div>
 
-    <script src="script.js"></script> <!-- Link to our SIMPLE JavaScript file -->
-
-
+    <script src="script.js"></script>
 </body>
-
 </html>
